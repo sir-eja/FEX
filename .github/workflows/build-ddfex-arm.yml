@@ -31,7 +31,8 @@ jobs:
           curl -sL -o /tmp/ubuntu-base.tar.gz "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.3-base-amd64.tar.gz"
           tar -xzf /tmp/ubuntu-base.tar.gz -C "$PWD/x86root"
           sudo dpkg --add-architecture i386
-          printf 'deb [arch=i386] http://archive.ubuntu.com/ubuntu noble main universe restricted multiverse\ndeb [arch=i386] http://archive.ubuntu.com/ubuntu noble-updates main universe restricted multiverse\ndeb [arch=i386] http://archive.ubuntu.com/ubuntu noble-security main universe restricted multiverse\n' | sudo tee /etc/apt/sources.list.d/i386-archive.list
+          sudo rm -f /etc/apt/sources.list.d/ubuntu.sources
+          printf 'deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports noble main universe restricted multiverse\ndeb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports noble-updates main universe restricted multiverse\ndeb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports noble-security main universe restricted multiverse\ndeb [arch=i386] http://archive.ubuntu.com/ubuntu noble main universe restricted multiverse\ndeb [arch=i386] http://archive.ubuntu.com/ubuntu noble-updates main universe restricted multiverse\ndeb [arch=i386] http://archive.ubuntu.com/ubuntu noble-security main universe restricted multiverse\ndeb [arch=amd64] http://archive.ubuntu.com/ubuntu noble main universe restricted multiverse\ndeb [arch=amd64] http://archive.ubuntu.com/ubuntu noble-updates main universe restricted multiverse\ndeb [arch=amd64] http://archive.ubuntu.com/ubuntu noble-security main universe restricted multiverse\n' | sudo tee /etc/apt/sources.list.d/multiarch.list
           sudo apt-get update
           mkdir -p /tmp/debs && cd /tmp/debs
           apt-get download libc6-dev linux-libc-dev libx11-dev libxcb1-dev libxrandr-dev libxrender-dev libxext-dev libgl1-mesa-dev libegl1-mesa-dev libwayland-dev libdrm-dev libasound2-dev 2>&1 | tail -2
