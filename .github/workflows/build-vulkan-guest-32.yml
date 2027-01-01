@@ -31,6 +31,7 @@ jobs:
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -G Ninja \
             -DENABLE_LTO=False -DBUILD_THUNKS=True -DENABLE_X86_HOST_DEBUG=True \
+            -DBUILD_FEXCONFIG=False \
             -DCMAKE_INSTALL_PREFIX="$PWD"/build/install
 
       - name: Build thunkgen and 32-bit guest libs
