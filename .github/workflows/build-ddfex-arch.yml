@@ -33,16 +33,27 @@ jobs:
           sudo mount -t proc proc /tmp/archroot/proc
           sudo mount --rbind /sys /tmp/archroot/sys
           sudo mount --rbind /dev /tmp/archroot/dev
-          sudo sed -i "/^SigLevel/d" /tmp/archroot/etc/pacman.conf
           echo "SigLevel = Never" | sudo tee -a /tmp/archroot/etc/pacman.conf
           sudo mkdir -p /tmp/archroot/work/.pacman-cache
           sudo rm -f /tmp/archroot/etc/resolv.conf
           printf '%s\n' 'nameserver 1.1.1.1' 'nameserver 8.8.8.8' | sudo tee /tmp/archroot/etc/resolv.conf
+          sudo cat > /tmp/archroot/etc/pacman.conf << PACMANEOF
+[options]
+SigLevel = Never
+CacheDir = /var/cache/pacman/pkg
+
+[core]
+Include = /etc/pacman.d/mirrorlist
+
+[extra]
+Include = /etc/pacman.d/mirrorlist
+
+
+[alarm]
+Include = /etc/pacman.d/mirrorlist
+Architecture = auto
           sudo mkdir -p /tmp/archroot/var/cache/pacman/pkg
-          sudo sed -i "/^SigLevel/d" /tmp/archroot/etc/pacman.conf
           echo "SigLevel = Never" | sudo tee -a /tmp/archroot/etc/pacman.conf
-          sudo sed -i 's/^SigLevel.*/SigLevel = Never/' /tmp/archroot/etc/pacman.conf
-          grep -n DisableSandbox /tmp/archroot/etc/pacman.conf | head -5; ls -la /tmp/archroot/etc/resolv.conf
           echo '=== PACMAN.CONF ==='; cat /tmp/archroot/etc/pacman.conf
           sudo chroot /tmp/archroot /bin/bash -c 'pacman-key --init && pacman-key --populate archlinux'
 
@@ -50,7 +61,6 @@ jobs:
         run: |
           echo "--- resolv.conf:"; sudo cat /tmp/archroot/etc/resolv.conf
           echo "--- pacman DisableSandbox after script sed would be applied manually:"
-          sudo chroot /tmp/archroot /bin/bash -c 'ls -la /etc/resolv.conf; cat /etc/resolv.conf; getent hosts mirror.archlinuxarm.org; echo getent_rc=$?; grep -n DisableSandbox /etc/pacman.conf || echo no-DisableSandbox-yet'
 
       - name: Build DD-FEX in Arch chroot (tools/fex/build-in-arch.sh)
         run: |
