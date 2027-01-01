@@ -18,7 +18,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build clang lld llvm libclang-dev llvm-dev libclang-18-dev \
+            cmake ninja-build clang lld llvm libclang-dev llvm-dev libclang-18-dev libclang-17-dev llvm-17-dev clang-17 lld-17 \
             gcc g++ pkg-config python3 nasm \
             gcc-x86-64-linux-gnu g++-x86-64-linux-gnu gcc-i686-linux-gnu g++-i686-linux-gnu \
             libssl-dev libx11-dev libxcb1-dev libxrandr-dev libxrender-dev \
