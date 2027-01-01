@@ -1,0 +1,49 @@
+name: Build 32-bit Vulkan guest thunk (candidate 2)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [candidate2-vulkan32]
+
+jobs:
+  guest-libs-32:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build clang llvm libclang-dev libllvm-dev \
+            gcc-multilib g++-multilib pkg-config python3 nasm \
+            libssl-dev libx11-dev libxcb1-dev libxrandr-dev libxrender-dev \
+            libxext-dev libxfixes-dev libxi-dev libgl1-mesa-dev libegl1-mesa-dev \
+            libasound2-dev libdrm-dev libwayland-dev
+
+      - name: Configure FEX (x86 host debug; only thunkgen + guest-libs-32 are built)
+        env:
+          CC: clang
+          CXX: clang++
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -G Ninja \
+            -DENABLE_LTO=False -DBUILD_THUNKS=True -DENABLE_X86_HOST_DEBUG=True \
+            -DCMAKE_INSTALL_PREFIX="$PWD"/build/install
+
+      - name: Build thunkgen and 32-bit guest libs
+        run: |
+          cmake --build build --target thunkgen guest-libs-32 -j "$(nproc)"
+          cmake --build build/Guest_32 --target install
+          ls -lh build/install/share/fex-emu/GuestThunks_32/ || true
+          file build/install/share/fex-emu/GuestThunks_32/libvulkan-guest.so
+          readelf -h build/install/share/fex-emu/GuestThunks_32/libvulkan-guest.so | head -12
+
+      - name: Upload 32-bit guest thunks
+        uses: actions/upload-artifact@v4
+        with:
+          name: GuestThunks_32
+          path: build/install/share/fex-emu/GuestThunks_32/
+          if-no-files-found: error
