@@ -39,6 +39,7 @@ jobs:
           sudo mkdir -p /tmp/archroot/var/cache/pacman/pkg
           sudo sed -i 's|^\[options\]|[options]\nDisableSandbox\nDisableSandboxFilesystem\nDisableSandboxSyscalls\nCacheDir = /work/.pacman-cache|' /tmp/archroot/etc/pacman.conf
           grep -n DisableSandbox /tmp/archroot/etc/pacman.conf | head -5; ls -la /tmp/archroot/etc/resolv.conf
+          sudo chroot /tmp/archroot /bin/bash -c 'pacman-key --init && pacman-key --populate archlinux'
 
       - name: Debug chroot DNS/sandbox
         run: |
