@@ -37,7 +37,7 @@ jobs:
           sudo apt-get update
           mkdir -p /tmp/debs && cd /tmp/debs
           apt-get download libc6-dev linux-libc-dev libx11-dev libxcb1-dev libxrandr-dev libxrender-dev libxext-dev libgl1-mesa-dev libegl1-mesa-dev libwayland-dev libdrm-dev libasound2-dev 2>&1 | tail -2
-          apt-get download libc6-dev:i386 linux-libc-dev:i386 libx11-dev:i386 libxcb1-dev:i386 libxrandr-dev:i386 libxrender-dev:i386 libxext-dev:i386 libgl1-mesa-dev:i386 libegl1-mesa-dev:i386 libwayland-dev:i386 libdrm-dev:i386 libasound2-dev:i386 lib32gcc-13-dev lib32stdc++-13-dev 2>&1 | tail -2
+          apt-get download libc6:i386 libgcc-s1:i386 libstdc++6:i386 gcc-13-base:i386 libc6-dev:i386 linux-libc-dev:i386 libx11-dev:i386 libxcb1-dev:i386 libxrandr-dev:i386 libxrender-dev:i386 libxext-dev:i386 libgl1-mesa-dev:i386 libegl1-mesa-dev:i386 libwayland-dev:i386 libdrm-dev:i386 libasound2-dev:i386 lib32gcc-13-dev lib32stdc++-13-dev 2>&1 | tail -2
           for d in *.deb; do dpkg-deb -x "$d" "$WS/x86root"; done
           ls "$WS/x86root/usr/include/X11/Xlib.h" "$WS/x86root/usr/include/i386-linux-gnu" -d 2>&1 | head -5
           cd "$WS"
