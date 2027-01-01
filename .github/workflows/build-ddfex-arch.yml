@@ -33,13 +33,13 @@ jobs:
           sudo mount -t proc proc /tmp/archroot/proc
           sudo mount --rbind /sys /tmp/archroot/sys
           sudo mount --rbind /dev /tmp/archroot/dev
-          sudo cp /etc/resolv.conf /tmp/archroot/etc/resolv.conf
+          printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n' | sudo tee /tmp/archroot/etc/resolv.conf
 
       - name: Build DD-FEX in Arch chroot (tools/fex/build-in-arch.sh)
         run: |
           sudo chroot /tmp/archroot /usr/bin/env \
             FEX_VERSION=FEX-2612.1 FEX_THUNKS=1 \
-            /bin/bash /work/tools/fex/build-in-arch.sh 2>&1 | tail -40
+            /bin/bash /work/tools/fex/build-in-arch.sh
           ls -lh fex.tzst fex.tzst.sha256
           cat fex-files.txt | grep -E "vulkan.*guest|HostThunks_32|GuestThunks_32" | head -20
 
