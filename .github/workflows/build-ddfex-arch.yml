@@ -37,17 +37,4 @@ jobs:
           sudo mkdir -p /tmp/archroot/work/.pacman-cache
           sudo rm -f /tmp/archroot/etc/resolv.conf
           printf '%s\n' 'nameserver 1.1.1.1' 'nameserver 8.8.8.8' | sudo tee /tmp/archroot/etc/resolv.conf
-          sudo cat > /tmp/archroot/etc/pacman.conf << PACMANEOF
-          [options]
-          SigLevel = Never
-          CacheDir = /var/cache/pacman/pkg
-          Architecture = auto
-
-          [core]
-          Include = /etc/pacman.d/mirrorlist
-
-          [extra]
-          Include = /etc/pacman.d/mirrorlist
-
-          [alarm]
-          Include = /etc/pacman.d/mirrorlist
+          sudo echo "SigLevel = Never" >> /tmp/archroot/etc/pacman.conf
