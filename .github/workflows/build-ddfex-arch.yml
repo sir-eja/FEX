@@ -1,0 +1,54 @@
+name: Build DD-FEX (DroidDeck build-in-arch, candidate 2)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [candidate2-ddfull]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Cache ArchLinuxARM rootfs tarball
+        id: cache-arch
+        uses: actions/cache@v4
+        with:
+          path: /tmp/archlinuxarm.tar.gz
+          key: archlinuxarm-aarch64-latest-2027-01
+
+      - name: Download ArchLinuxARM rootfs
+        if: steps.cache-arch.outputs.cache-hit != 'true'
+        run: curl -sL -o /tmp/archlinuxarm.tar.gz "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz"
+
+      - name: Extract Arch rootfs and bind mounts
+        run: |
+          sudo rm -rf /tmp/archroot && sudo mkdir -p /tmp/archroot
+          sudo tar -xzf /tmp/archlinuxarm.tar.gz -C /tmp/archroot
+          sudo mkdir -p /tmp/archroot/work
+          sudo mount --bind "$PWD" /tmp/archroot/work
+          sudo mount -t proc proc /tmp/archroot/proc
+          sudo mount --rbind /sys /tmp/archroot/sys
+          sudo mount --rbind /dev /tmp/archroot/dev
+          sudo cp /etc/resolv.conf /tmp/archroot/etc/resolv.conf
+
+      - name: Build DD-FEX in Arch chroot (tools/fex/build-in-arch.sh)
+        run: |
+          sudo chroot /tmp/archroot /usr/bin/env \
+            FEX_VERSION=FEX-2612.1 FEX_THUNKS=1 \
+            /bin/bash /work/tools/fex/build-in-arch.sh 2>&1 | tail -40
+          ls -lh fex.tzst fex.tzst.sha256
+          cat fex-files.txt | grep -E "vulkan.*guest|HostThunks_32|GuestThunks_32" | head -20
+
+      - name: Upload DD-FEX package
+        uses: actions/upload-artifact@v4
+        with:
+          name: dd-fex-package
+          path: |
+            fex.tzst
+            fex.tzst.sha256
+            fex-files.txt
+          if-no-files-found: error
