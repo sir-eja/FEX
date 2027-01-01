@@ -38,45 +38,16 @@ jobs:
           sudo rm -f /tmp/archroot/etc/resolv.conf
           printf '%s\n' 'nameserver 1.1.1.1' 'nameserver 8.8.8.8' | sudo tee /tmp/archroot/etc/resolv.conf
           sudo cat > /tmp/archroot/etc/pacman.conf << PACMANEOF
-[options]
-SigLevel = Never
-CacheDir = /var/cache/pacman/pkg
+          [options]
+          SigLevel = Never
+          CacheDir = /var/cache/pacman/pkg
+          Architecture = auto
 
-[core]
-Include = /etc/pacman.d/mirrorlist
+          [core]
+          Include = /etc/pacman.d/mirrorlist
 
-[extra]
-Include = /etc/pacman.d/mirrorlist
+          [extra]
+          Include = /etc/pacman.d/mirrorlist
 
-
-[alarm]
-Include = /etc/pacman.d/mirrorlist
-Architecture = auto
-          sudo mkdir -p /tmp/archroot/var/cache/pacman/pkg
-          echo "SigLevel = Never" | sudo tee -a /tmp/archroot/etc/pacman.conf
-          echo '=== PACMAN.CONF ==='; cat /tmp/archroot/etc/pacman.conf
-          sudo chroot /tmp/archroot /bin/bash -c 'pacman-key --init && pacman-key --populate archlinux'
-
-      - name: Debug chroot DNS/sandbox
-        run: |
-          echo "--- resolv.conf:"; sudo cat /tmp/archroot/etc/resolv.conf
-          echo "--- pacman DisableSandbox after script sed would be applied manually:"
-
-      - name: Build DD-FEX in Arch chroot (tools/fex/build-in-arch.sh)
-        run: |
-          sudo chroot /tmp/archroot /bin/bash -c 'pacman -Syu --noconfirm --needed sudo'
-          sudo chroot /tmp/archroot /usr/bin/env \
-            FEX_VERSION=FEX-2612.1 FEX_THUNKS=1 \
-            /bin/bash /work/tools/fex/build-in-arch.sh
-          ls -lh fex.tzst fex.tzst.sha256
-          cat fex-files.txt | grep -E "vulkan.*guest|HostThunks_32|GuestThunks_32" | head -20
-
-      - name: Upload DD-FEX package
-        uses: actions/upload-artifact@v4
-        with:
-          name: dd-fex-package
-          path: |
-            fex.tzst
-            fex.tzst.sha256
-            fex-files.txt
-          if-no-files-found: error
+          [alarm]
+          Include = /etc/pacman.d/mirrorlist
