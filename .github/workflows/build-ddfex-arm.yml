@@ -1,0 +1,73 @@
+name: Build DD-FEX patched (32-bit Vulkan thunk)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [candidate2-dd0030]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build clang lld llvm libclang-dev llvm-dev libclang-18-dev \
+            gcc g++ pkg-config python3 nasm \
+            gcc-x86-64-linux-gnu g++-x86-64-linux-gnu gcc-i686-linux-gnu g++-i686-linux-gnu \
+            libssl-dev libx11-dev libxcb1-dev libxrandr-dev libxrender-dev \
+            libxext-dev libxfixes-dev libxi-dev libgl1-mesa-dev libegl1-mesa-dev \
+            libasound2-dev libdrm-dev libwayland-dev
+
+      - name: Prepare x86 sysroot (ubuntu-base amd64 + i386/amd64 dev headers)
+        run: |
+          mkdir -p "$PWD/x86root"
+          curl -sL -o /tmp/ubuntu-base.tar.gz "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.3-base-amd64.tar.gz"
+          tar -xzf /tmp/ubuntu-base.tar.gz -C "$PWD/x86root"
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          mkdir -p /tmp/debs && cd /tmp/debs
+          apt-get download libc6-dev linux-libc-dev libx11-dev libxcb1-dev libxrandr-dev libxrender-dev libxext-dev libgl1-mesa-dev libegl1-mesa-dev libwayland-dev libdrm-dev libasound2-dev 2>&1 | tail -2
+          apt-get download libc6-dev:i386 linux-libc-dev:i386 libx11-dev:i386 libxcb1-dev:i386 libxrandr-dev:i386 libxrender-dev:i386 libxext-dev:i386 libgl1-mesa-dev:i386 libegl1-mesa-dev:i386 libwayland-dev:i386 libdrm-dev:i386 libasound2-dev:i386 lib32gcc-13-dev lib32stdc++-13-dev 2>&1 | tail -2
+          for d in *.deb; do dpkg-deb -x "$d" "$PWD/x86root"; done
+          ls "$PWD/x86root/usr/include/X11/Xlib.h" "$PWD/x86root/usr/include/i386-linux-gnu" -d 2>&1 | head -5
+          # sysroot + no-stack-protector, mirroring DroidDeck build-in-arch.sh
+          for t in Data/CMake/toolchain_x86_64.cmake Data/CMake/toolchain_x86_32.cmake; do
+            printf '\nif (X86_DEV_ROOTFS AND NOT X86_DEV_ROOTFS STREQUAL "/")\n  set(CMAKE_SYSROOT "${X86_DEV_ROOTFS}")\nendif()\n' >> "$t"
+            printf '\nset(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fno-stack-protector")\nset(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-stack-protector")\n' >> "$t"
+          done
+
+      - name: Configure FEX (arm64 host, thunks on)
+        env:
+          CC: clang
+          CXX: clang++
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -G Ninja \
+            -DENABLE_LTO=False -DBUILD_THUNKS=True -DBUILD_FEXCONFIG=False \
+            -DBUILD_TESTING=OFF -DENABLE_ASSERTIONS=False \
+            -DX86_DEV_ROOTFS="$PWD/x86root" \
+            -DCMAKE_INSTALL_PREFIX="$PWD"/build/install
+
+      - name: Build FEX + thunks
+        run: |
+          cmake --build build -j "$(nproc)" --target FEX FEXServer thunkgen guest-libs-32 vulkan-host-32 vulkan-host-64 2>&1 | tail -20
+          cmake --build build --target install 2>&1 | tail -20
+          echo "=== install tree (relevant):"
+          ls build/install/bin/ 2>&1
+          ls build/install/share/fex-emu/GuestThunks_32/ 2>&1
+          ls build/install/lib/fex-emu/HostThunks_32/ 2>&1
+          file build/install/share/fex-emu/GuestThunks_32/libvulkan-guest.so
+          file build/install/lib/fex-emu/HostThunks_32/libvulkan-host.so 2>&1 || find build/install -name "*vulkan*host*"
+
+      - name: Upload install tree
+        uses: actions/upload-artifact@v4
+        with:
+          name: dd-fex-install
+          path: build/install
+          if-no-files-found: error

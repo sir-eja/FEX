@@ -27,7 +27,13 @@ extern "C" {
 // Maps Vulkan API function names to the address of a guest function which is
 // linked to the corresponding host function pointer
 const std::unordered_map<std::string_view, uintptr_t /* guest function address */> HostPtrInvokers = std::invoke([]() {
+#ifdef IS_32BIT_THUNK
+// Host function pointers don't fit in 32 bits, so 32-bit guests call the packer for the name and the host
+// remembers the pointer it looked up
+#define PAIR(name, unused) Ret[#name] = reinterpret_cast<uintptr_t>(&fexfn_pack_##name);
+#else
 #define PAIR(name, unused) Ret[#name] = reinterpret_cast<uintptr_t>(GetCallerForHostFunction(name));
+#endif
   std::unordered_map<std::string_view, uintptr_t> Ret;
   FOREACH_internal_SYMBOL(PAIR);
   return Ret;
@@ -58,9 +64,13 @@ static PFN_vkVoidFunction MakeGuestCallable(const char* origin, PFN_vkVoidFuncti
     }
     return nullptr;
   }
+#ifdef IS_32BIT_THUNK
+  return reinterpret_cast<PFN_vkVoidFunction>(It->second);
+#else
   fprintf(stderr, "Linking address %p to host invoker %#zx\n", func, It->second);
   LinkAddressToFunction((uintptr_t)func, It->second);
   return func;
+#endif
 }
 
 PFN_vkVoidFunction vkGetDeviceProcAddr(VkDevice a_0, const char* a_1) {

@@ -30,6 +30,10 @@ __attribute__((weak)) HostToGuestTrampolinePtr* FinalizeHostTrampolineForGuestFu
 __attribute__((weak)) void* GetGuestStack();
 
 __attribute__((weak)) void MoveGuestStack(uintptr_t NewAddress);
+
+__attribute__((weak)) void* MapGuestMemory(size_t Length);
+
+__attribute__((weak)) void UnmapGuestMemory(void* Address, size_t Length);
 } // namespace FEX::HLE
 
 template<typename Fn>
@@ -122,6 +126,25 @@ inline constexpr bool has_compatible_data_layout<void**> = true;
 template<>
 inline constexpr bool has_compatible_data_layout<const void**> = true;
 #endif
+
+#ifdef IS_32BIT_THUNK
+// Host objects don't fit in a 32-bit guest pointer. Libraries that hand opaque host objects to the guest
+// specialize this, and those objects cross as 32-bit handles instead.
+template<typename T>
+inline constexpr bool is_translated_host_object = false;
+uint32_t HostObjectToGuest(void* host);
+void* GuestToHostObject(uint32_t guest);
+#endif
+
+template<typename T, typename U>
+inline T* PointerFromGuest(U value) {
+#ifdef IS_32BIT_THUNK
+  if constexpr (is_translated_host_object<std::remove_cv_t<T>>) {
+    return static_cast<T*>(GuestToHostObject(value));
+  }
+#endif
+  return (T*)(uintptr_t)value;
+}
 
 // Placeholder type to indicate the given data is in guest-layout
 template<typename T>
@@ -272,7 +295,7 @@ struct host_layout<T*> {
 
   // Assume underlying data is compatible and just convert the guest-sized pointer to 64-bit
   explicit host_layout(const guest_layout<T*>& from)
-    : data {(T*)(uintptr_t)from.data} {}
+    : data {PointerFromGuest<T>(from.data)} {}
 
   host_layout() = default;
 
@@ -314,7 +337,7 @@ struct host_layout<T* const> {
 
   // Assume underlying data is compatible and just convert the guest-sized pointer to 64-bit
   explicit host_layout(const guest_layout<T* const>& from)
-    : data {(T*)(uintptr_t)from.data} {}
+    : data {PointerFromGuest<T>(from.data)} {}
 };
 
 // Wrapper around host_layout that repacks from a guest_layout on construction
@@ -412,6 +435,12 @@ struct host_to_guest_convertible {
   {
     // TODO: Assert upper 32 bits are zero
     guest_layout<T> ret;
+#ifdef IS_32BIT_THUNK
+    if constexpr (is_translated_host_object<std::remove_cv_t<std::remove_pointer_t<T>>>) {
+      ret.data = HostObjectToGuest((void*)from.data);
+      return ret;
+    }
+#endif
     ret.data = reinterpret_cast<uintptr_t>(from.data);
     return ret;
   }

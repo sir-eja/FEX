@@ -25,6 +25,7 @@ $end_info$
 #include <dlfcn.h>
 
 #include <malloc.h>
+#include <sys/mman.h>
 #include <mutex>
 #include <shared_mutex>
 #include <stdint.h>
@@ -462,6 +463,24 @@ FEX_DEFAULT_VISIBILITY void MoveGuestStack(uintptr_t NewAddress) {
   }
 
   ThreadObject->Thread->CurrentFrame->State.gregs[FEXCore::X86State::REG_RSP] = NewAddress;
+}
+
+FEX_DEFAULT_VISIBILITY void* MapGuestMemory(size_t Length) {
+  if (!ThreadObject) {
+    ERROR_AND_DIE_FMT("Thunked library attempted to map guest memory asynchronously");
+  }
+
+  auto Result = FEX::HLE::_SyscallHandler->GuestMmap(ThreadObject->Thread, nullptr, Length, PROT_NONE,
+                                                     MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
+  return FEX::HLE::HasSyscallError(Result) ? nullptr : Result;
+}
+
+FEX_DEFAULT_VISIBILITY void UnmapGuestMemory(void* Address, size_t Length) {
+  if (!ThreadObject) {
+    ERROR_AND_DIE_FMT("Thunked library attempted to unmap guest memory asynchronously");
+  }
+
+  FEX::HLE::_SyscallHandler->GuestMunmap(ThreadObject->Thread, Address, Length);
 }
 
 fextl::unique_ptr<ThunkHandler> CreateThunkHandler() {

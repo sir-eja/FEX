@@ -2555,6 +2555,159 @@ struct fex_gen_type<wl_display> : fexgen::opaque_type {};
 template<>
 struct fex_gen_type<wl_surface> : fexgen::opaque_type {};
 
+#ifdef IS_32BIT_THUNK
+template<>
+struct fex_gen_type<VkBindBufferMemoryInfo> {};
+template<>
+struct fex_gen_type<VkBindImageMemoryInfo> {};
+template<>
+struct fex_gen_type<VkMemoryBarrier> {};
+template<>
+struct fex_gen_type<VkBufferMemoryBarrier> {};
+template<>
+struct fex_gen_type<VkImageMemoryBarrier> {};
+template<>
+struct fex_gen_type<VkDependencyInfo> {};
+template<>
+struct fex_gen_type<VkComputePipelineCreateInfo> {};
+template<>
+struct fex_gen_type<VkGraphicsPipelineCreateInfo> {};
+template<>
+struct fex_gen_type<VkMappedMemoryRange> {};
+template<>
+struct fex_gen_type<VkCalibratedTimestampInfoKHR> {};
+template<>
+struct fex_gen_type<VkQueueFamilyProperties2> {};
+template<>
+struct fex_gen_type<VkSurfaceFormat2KHR> {};
+template<>
+struct fex_gen_type<VkPhysicalDeviceToolProperties> {};
+template<>
+struct fex_gen_type<VkSubmitInfo2> {};
+template<>
+struct fex_gen_type<VkDescriptorImageInfo> {};
+template<>
+struct fex_gen_type<VkSemaphoreSubmitInfo> {};
+template<>
+struct fex_gen_type<VkCommandBufferSubmitInfo> {};
+template<>
+struct fex_gen_type<VkBufferCopy2> {};
+template<>
+struct fex_gen_type<VkImageCopy2> {};
+template<>
+struct fex_gen_type<VkBufferImageCopy2> {};
+template<>
+struct fex_gen_type<VkImageBlit2> {};
+template<>
+struct fex_gen_type<VkImageResolve2> {};
+template<>
+struct fex_gen_type<VkPipelineShaderStageCreateInfo> {};
+template<>
+struct fex_gen_config<&VkBlitImageInfo2::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkCopyBufferInfo2::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkCopyBufferToImageInfo2::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkCopyImageInfo2::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkCopyImageToBufferInfo2::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkDeviceBufferMemoryRequirements::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkDeviceFaultShaderAbortMessageInfoKHR::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkDeviceGroupBindSparseInfo::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkDeviceGroupDeviceCreateInfo::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkDeviceImageMemoryRequirements::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkDeviceImageSubresourceInfo::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkFrameBoundaryEXT::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkHdrVividDynamicMetadataHUAWEI::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkImportMemoryHostPointerInfoEXT::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkMemoryMapPlacedInfoEXT::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkOpaqueCaptureDescriptorDataCreateInfoEXT::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkOpticalFlowSessionCreatePrivateDataInfoNV::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkPushConstantsInfo::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkPushDescriptorSetInfo::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkPushDescriptorSetWithTemplateInfo::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkQueryLowLatencySupportNV::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkResolveImageInfo2::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkSubmitInfo2::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkWriteDescriptorSetInlineUniformBlock::pNext> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkCopyBufferInfo2::pRegions> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkCopyImageInfo2::pRegions> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkCopyBufferToImageInfo2::pRegions> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkCopyImageToBufferInfo2::pRegions> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkBlitImageInfo2::pRegions> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkResolveImageInfo2::pRegions> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkDeviceBufferMemoryRequirements::pCreateInfo> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkDeviceImageMemoryRequirements::pCreateInfo> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkSubmitInfo2::pWaitSemaphoreInfos> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkSubmitInfo2::pCommandBufferInfos> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkSubmitInfo2::pSignalSemaphoreInfos> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkWriteDescriptorSet::pImageInfo> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkComputePipelineCreateInfo::stage> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkDeviceImageSubresourceInfo::pCreateInfo> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkDeviceImageSubresourceInfo::pSubresource> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkPushConstantsInfo::pValues> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkPushDescriptorSetInfo::pDescriptorWrites> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkPushDescriptorSetWithTemplateInfo::pData> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkDeviceGroupDeviceCreateInfo::pPhysicalDevices> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkDeviceFaultShaderAbortMessageInfoKHR::pMessageData> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkFrameBoundaryEXT::pTag> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkHdrVividDynamicMetadataHUAWEI::pDynamicMetadata> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkImportMemoryHostPointerInfoEXT::pHostPointer> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkMemoryMapPlacedInfoEXT::pPlacedAddress> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkOpaqueCaptureDescriptorDataCreateInfoEXT::opaqueCaptureDescriptorData> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkOpticalFlowSessionCreatePrivateDataInfoNV::pPrivateData> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkQueryLowLatencySupportNV::pQueriedLowLatencyData> : fexgen::custom_repack {};
+template<>
+struct fex_gen_config<&VkWriteDescriptorSetInlineUniformBlock::pData> : fexgen::custom_repack {};
+#endif
+
 namespace internal {
 
 // Function, parameter index, parameter type [optional]
@@ -2602,8 +2755,13 @@ template<>
 struct fex_gen_config<vkDestroyDevice> {};
 template<>
 struct fex_gen_config<vkEnumerateInstanceExtensionProperties> {};
+#ifndef IS_32BIT_THUNK
 template<>
 struct fex_gen_config<vkEnumerateDeviceExtensionProperties> {};
+#else
+template<>
+struct fex_gen_config<vkEnumerateDeviceExtensionProperties> : fexgen::custom_host_impl {};
+#endif
 template<>
 struct fex_gen_config<vkEnumerateInstanceLayerProperties> {};
 template<>
@@ -2644,8 +2802,13 @@ struct fex_gen_config<vkMapMemory> : fexgen::custom_host_impl {};
 template<>
 struct fex_gen_param<vkMapMemory, 5, void**> : fexgen::ptr_passthrough {};
 #endif
+#ifndef IS_32BIT_THUNK
 template<>
 struct fex_gen_config<vkUnmapMemory> {};
+#else
+template<>
+struct fex_gen_config<vkUnmapMemory> : fexgen::custom_host_impl {};
+#endif
 #ifndef IS_32BIT_THUNK
 template<>
 struct fex_gen_config<vkFlushMappedMemoryRanges> {};
@@ -2714,8 +2877,13 @@ template<>
 struct fex_gen_config<vkDestroyImageView> {};
 template<>
 struct fex_gen_config<vkCreateCommandPool> {};
+#ifndef IS_32BIT_THUNK
 template<>
 struct fex_gen_config<vkDestroyCommandPool> {};
+#else
+template<>
+struct fex_gen_config<vkDestroyCommandPool> : fexgen::custom_host_impl {};
+#endif
 template<>
 struct fex_gen_config<vkResetCommandPool> {};
 #ifndef IS_32BIT_THUNK
@@ -2760,8 +2928,19 @@ struct fex_gen_param<vkCmdUpdateBuffer, 4, const void*> : fexgen::assume_compati
 template<>
 struct fex_gen_config<vkCmdFillBuffer> {};
 #endif
+#ifndef IS_32BIT_THUNK
 template<>
 struct fex_gen_config<vkCmdPipelineBarrier> {};
+#else
+template<>
+struct fex_gen_config<vkCmdPipelineBarrier> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkCmdPipelineBarrier, 5, const VkMemoryBarrier*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_param<vkCmdPipelineBarrier, 7, const VkBufferMemoryBarrier*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_param<vkCmdPipelineBarrier, 9, const VkImageMemoryBarrier*> : fexgen::ptr_passthrough {};
+#endif
 #ifndef IS_32BIT_THUNK
 template<>
 struct fex_gen_config<vkCmdBeginQuery> {};
@@ -2874,8 +3053,15 @@ struct fex_gen_param<vkCmdPushConstants, 5, const void*> : fexgen::assume_compat
 #endif
 
 // TODO: Should be custom_host_impl since there may be more than one VkGraphicsPipelineCreateInfo and more than one output pipeline
+#ifndef IS_32BIT_THUNK
 template<>
 struct fex_gen_config<vkCreateGraphicsPipelines> {};
+#else
+template<>
+struct fex_gen_config<vkCreateGraphicsPipelines> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkCreateGraphicsPipelines, 3, const VkGraphicsPipelineCreateInfo*> : fexgen::ptr_passthrough {};
+#endif
 template<>
 struct fex_gen_config<vkCreateFramebuffer> {};
 template<>
@@ -3114,8 +3300,13 @@ struct fex_gen_config<vkCmdSetPrimitiveRestartEnable> {};
 template<>
 struct fex_gen_config<vkMapMemory2> {};
 #endif
+#ifndef IS_32BIT_THUNK
 template<>
 struct fex_gen_config<vkUnmapMemory2> {};
+#else
+template<>
+struct fex_gen_config<vkUnmapMemory2> : fexgen::custom_host_impl {};
+#endif
 #ifndef IS_32BIT_THUNK
 template<>
 struct fex_gen_config<vkGetDeviceImageSubresourceLayout> {};
@@ -3498,8 +3689,15 @@ struct fex_gen_config<vkCmdSetLineStippleKHR> {};
 #endif
 template<>
 struct fex_gen_config<vkGetPhysicalDeviceCalibrateableTimeDomainsKHR> {};
+#ifndef IS_32BIT_THUNK
 template<>
 struct fex_gen_config<vkGetCalibratedTimestampsKHR> {};
+#else
+template<>
+struct fex_gen_config<vkGetCalibratedTimestampsKHR> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkGetCalibratedTimestampsKHR, 2, const VkCalibratedTimestampInfoKHR*> : fexgen::ptr_passthrough {};
+#endif
 #ifndef IS_32BIT_THUNK
 template<>
 struct fex_gen_config<vkCmdBindDescriptorSets2KHR> {};
@@ -4357,4 +4555,566 @@ struct fex_gen_config<vkGetPhysicalDeviceXlibPresentationSupportKHR> : fexgen::c
 template<>
 struct fex_gen_param<vkGetPhysicalDeviceXlibPresentationSupportKHR, 2, Display*> : fexgen::ptr_passthrough {};
 
+#ifdef IS_32BIT_THUNK
+template<>
+struct fex_gen_config<vkAcquireNextImage2KHR> {};
+template<>
+struct fex_gen_config<vkCmdBeginConditionalRenderingEXT> {};
+template<>
+struct fex_gen_config<vkCmdBeginDebugUtilsLabelEXT> {};
+template<>
+struct fex_gen_config<vkCmdBeginQuery> {};
+template<>
+struct fex_gen_config<vkCmdBeginQueryIndexedEXT> {};
+template<>
+struct fex_gen_config<vkCmdBeginRenderPass2> {};
+template<>
+struct fex_gen_config<vkCmdBeginRenderPass2KHR> {};
+template<>
+struct fex_gen_config<vkCmdBeginRenderingKHR> {};
+template<>
+struct fex_gen_config<vkCmdBeginTransformFeedbackEXT> {};
+template<>
+struct fex_gen_config<vkCmdBindDescriptorBufferEmbeddedSamplers2EXT> {};
+template<>
+struct fex_gen_config<vkCmdBindDescriptorBufferEmbeddedSamplersEXT> {};
+template<>
+struct fex_gen_config<vkCmdBindDescriptorSets2> {};
+template<>
+struct fex_gen_config<vkCmdBindDescriptorSets2KHR> {};
+template<>
+struct fex_gen_config<vkCmdBindIndexBuffer2KHR> {};
+template<>
+struct fex_gen_config<vkCmdBindResourceHeapEXT> {};
+template<>
+struct fex_gen_config<vkCmdBindSamplerHeapEXT> {};
+template<>
+struct fex_gen_config<vkCmdBindShadersEXT> {};
+template<>
+struct fex_gen_config<vkCmdBindTransformFeedbackBuffersEXT> {};
+template<>
+struct fex_gen_config<vkCmdBindVertexBuffers2EXT> {};
+template<>
+struct fex_gen_config<vkCmdBlitImage> {};
+template<>
+struct fex_gen_config<vkCmdClearColorImage> {};
+template<>
+struct fex_gen_config<vkCmdClearDepthStencilImage> {};
+template<>
+struct fex_gen_config<vkCmdCopyBuffer> {};
+template<>
+struct fex_gen_config<vkCmdCopyImage> {};
+template<>
+struct fex_gen_config<vkCmdCopyImageToBuffer> {};
+template<>
+struct fex_gen_config<vkCmdCopyQueryPoolResults> {};
+template<>
+struct fex_gen_config<vkCmdDispatch> {};
+template<>
+struct fex_gen_config<vkCmdDispatchBase> {};
+template<>
+struct fex_gen_config<vkCmdDispatchIndirect> {};
+template<>
+struct fex_gen_config<vkCmdDrawIndexed> {};
+template<>
+struct fex_gen_config<vkCmdDrawIndexedIndirect> {};
+template<>
+struct fex_gen_config<vkCmdDrawIndexedIndirectCount> {};
+template<>
+struct fex_gen_config<vkCmdDrawIndexedIndirectCountKHR> {};
+template<>
+struct fex_gen_config<vkCmdDrawIndirect> {};
+template<>
+struct fex_gen_config<vkCmdDrawIndirectByteCountEXT> {};
+template<>
+struct fex_gen_config<vkCmdDrawIndirectCount> {};
+template<>
+struct fex_gen_config<vkCmdDrawIndirectCountKHR> {};
+template<>
+struct fex_gen_config<vkCmdDrawMeshTasksEXT> {};
+template<>
+struct fex_gen_config<vkCmdDrawMeshTasksIndirectCountEXT> {};
+template<>
+struct fex_gen_config<vkCmdDrawMeshTasksIndirectEXT> {};
+template<>
+struct fex_gen_config<vkCmdEndConditionalRenderingEXT> {};
+template<>
+struct fex_gen_config<vkCmdEndDebugUtilsLabelEXT> {};
+template<>
+struct fex_gen_config<vkCmdEndQuery> {};
+template<>
+struct fex_gen_config<vkCmdEndQueryIndexedEXT> {};
+template<>
+struct fex_gen_config<vkCmdEndRenderPass2> {};
+template<>
+struct fex_gen_config<vkCmdEndRenderPass2KHR> {};
+template<>
+struct fex_gen_config<vkCmdEndRenderingKHR> {};
+template<>
+struct fex_gen_config<vkCmdEndTransformFeedbackEXT> {};
+template<>
+struct fex_gen_config<vkCmdFillBuffer> {};
+template<>
+struct fex_gen_config<vkCmdInsertDebugUtilsLabelEXT> {};
+template<>
+struct fex_gen_config<vkCmdNextSubpass> {};
+template<>
+struct fex_gen_config<vkCmdNextSubpass2> {};
+template<>
+struct fex_gen_config<vkCmdNextSubpass2KHR> {};
+template<>
+struct fex_gen_config<vkCmdPipelineBarrier2KHR> {};
+template<>
+struct fex_gen_config<vkCmdPushConstants> {};
+template<>
+struct fex_gen_param<vkCmdPushConstants, 5, const void*> : fexgen::assume_compatible_data_layout {};
+template<>
+struct fex_gen_config<vkCmdResetEvent> {};
+template<>
+struct fex_gen_config<vkCmdResetEvent2> {};
+template<>
+struct fex_gen_config<vkCmdResetEvent2KHR> {};
+template<>
+struct fex_gen_config<vkCmdResetQueryPool> {};
+template<>
+struct fex_gen_config<vkCmdResolveImage> {};
+template<>
+struct fex_gen_config<vkCmdSetCheckpointNV> {};
+template<>
+struct fex_gen_param<vkCmdSetCheckpointNV, 1, const void*> : fexgen::assume_compatible_data_layout {};
+template<>
+struct fex_gen_config<vkCmdSetCoverageModulationModeNV> {};
+template<>
+struct fex_gen_config<vkCmdSetCoverageModulationTableEnableNV> {};
+template<>
+struct fex_gen_config<vkCmdSetCoverageModulationTableNV> {};
+template<>
+struct fex_gen_config<vkCmdSetCoverageReductionModeNV> {};
+template<>
+struct fex_gen_config<vkCmdSetCoverageToColorEnableNV> {};
+template<>
+struct fex_gen_config<vkCmdSetCoverageToColorLocationNV> {};
+template<>
+struct fex_gen_config<vkCmdSetCullModeEXT> {};
+template<>
+struct fex_gen_config<vkCmdSetDepthBias2EXT> {};
+template<>
+struct fex_gen_config<vkCmdSetDepthBoundsTestEnableEXT> {};
+template<>
+struct fex_gen_config<vkCmdSetDepthClampRangeEXT> {};
+template<>
+struct fex_gen_config<vkCmdSetDepthCompareOpEXT> {};
+template<>
+struct fex_gen_config<vkCmdSetDepthTestEnableEXT> {};
+template<>
+struct fex_gen_config<vkCmdSetDepthWriteEnableEXT> {};
+template<>
+struct fex_gen_config<vkCmdSetDescriptorBufferOffsets2EXT> {};
+template<>
+struct fex_gen_config<vkCmdSetDeviceMask> {};
+template<>
+struct fex_gen_config<vkCmdSetEvent> {};
+template<>
+struct fex_gen_config<vkCmdSetEvent2> {};
+template<>
+struct fex_gen_config<vkCmdSetEvent2KHR> {};
+template<>
+struct fex_gen_config<vkCmdSetFragmentShadingRateKHR> {};
+template<>
+struct fex_gen_config<vkCmdSetFrontFaceEXT> {};
+template<>
+struct fex_gen_config<vkCmdSetLineStippleKHR> {};
+template<>
+struct fex_gen_config<vkCmdSetPrimitiveTopologyEXT> {};
+template<>
+struct fex_gen_config<vkCmdSetRenderingAttachmentLocations> {};
+template<>
+struct fex_gen_config<vkCmdSetRenderingInputAttachmentIndices> {};
+template<>
+struct fex_gen_config<vkCmdSetRepresentativeFragmentTestEnableNV> {};
+template<>
+struct fex_gen_config<vkCmdSetSampleLocationsEXT> {};
+template<>
+struct fex_gen_config<vkCmdSetScissorWithCountEXT> {};
+template<>
+struct fex_gen_config<vkCmdSetShadingRateImageEnableNV> {};
+template<>
+struct fex_gen_config<vkCmdSetStencilOpEXT> {};
+template<>
+struct fex_gen_config<vkCmdSetStencilTestEnableEXT> {};
+template<>
+struct fex_gen_config<vkCmdSetViewportSwizzleNV> {};
+template<>
+struct fex_gen_config<vkCmdSetViewportWScalingEnableNV> {};
+template<>
+struct fex_gen_config<vkCmdSetViewportWithCountEXT> {};
+template<>
+struct fex_gen_config<vkCmdUpdateBuffer> {};
+template<>
+struct fex_gen_param<vkCmdUpdateBuffer, 4, const void*> : fexgen::assume_compatible_data_layout {};
+template<>
+struct fex_gen_config<vkCmdWriteBufferMarkerAMD> {};
+template<>
+struct fex_gen_config<vkCmdWriteTimestamp> {};
+template<>
+struct fex_gen_config<vkCmdWriteTimestamp2> {};
+template<>
+struct fex_gen_config<vkCmdWriteTimestamp2KHR> {};
+template<>
+struct fex_gen_config<vkCreateCuFunctionNVX> {};
+template<>
+struct fex_gen_config<vkCreateEvent> {};
+template<>
+struct fex_gen_config<vkCreatePrivateDataSlot> {};
+template<>
+struct fex_gen_config<vkCreateQueryPool> {};
+template<>
+struct fex_gen_config<vkCreateSamplerYcbcrConversion> {};
+template<>
+struct fex_gen_config<vkDebugReportMessageEXT> {};
+template<>
+struct fex_gen_config<vkDestroyCuFunctionNVX> {};
+template<>
+struct fex_gen_config<vkDestroyCuModuleNVX> {};
+template<>
+struct fex_gen_config<vkDestroyEvent> {};
+template<>
+struct fex_gen_config<vkDestroyPrivateDataSlot> {};
+template<>
+struct fex_gen_config<vkDestroyQueryPool> {};
+template<>
+struct fex_gen_config<vkDestroySamplerYcbcrConversion> {};
+template<>
+struct fex_gen_config<vkDestroyShaderEXT> {};
+template<>
+struct fex_gen_config<vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT> {};
+template<>
+struct fex_gen_param<vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT, 2, void*> : fexgen::assume_compatible_data_layout {};
+template<>
+struct fex_gen_config<vkGetBufferDeviceAddressKHR> {};
+template<>
+struct fex_gen_config<vkGetBufferMemoryRequirements2> {};
+template<>
+struct fex_gen_config<vkGetBufferMemoryRequirements2KHR> {};
+template<>
+struct fex_gen_config<vkGetBufferOpaqueCaptureAddress> {};
+template<>
+struct fex_gen_config<vkGetBufferOpaqueCaptureAddressKHR> {};
+template<>
+struct fex_gen_config<vkGetBufferOpaqueCaptureDescriptorDataEXT> {};
+template<>
+struct fex_gen_param<vkGetBufferOpaqueCaptureDescriptorDataEXT, 2, void*> : fexgen::assume_compatible_data_layout {};
+template<>
+struct fex_gen_config<vkGetDescriptorSetLayoutSupportKHR> {};
+template<>
+struct fex_gen_config<vkGetDeviceGroupPeerMemoryFeatures> {};
+template<>
+struct fex_gen_config<vkGetDeviceGroupPresentCapabilitiesKHR> {};
+template<>
+struct fex_gen_config<vkGetDeviceGroupSurfacePresentModesKHR> {};
+template<>
+struct fex_gen_config<vkGetDeviceMemoryCommitment> {};
+template<>
+struct fex_gen_config<vkGetDeviceMemoryOpaqueCaptureAddress> {};
+template<>
+struct fex_gen_config<vkGetDeviceMemoryOpaqueCaptureAddressKHR> {};
+template<>
+struct fex_gen_config<vkGetEventStatus> {};
+template<>
+struct fex_gen_config<vkGetFenceFdKHR> {};
+template<>
+struct fex_gen_config<vkGetFenceStatus> {};
+template<>
+struct fex_gen_config<vkGetImageMemoryRequirements2KHR> {};
+template<>
+struct fex_gen_config<vkGetImageOpaqueCaptureDescriptorDataEXT> {};
+template<>
+struct fex_gen_param<vkGetImageOpaqueCaptureDescriptorDataEXT, 2, void*> : fexgen::assume_compatible_data_layout {};
+template<>
+struct fex_gen_config<vkGetImageSparseMemoryRequirements> {};
+template<>
+struct fex_gen_config<vkGetImageSubresourceLayout2EXT> {};
+template<>
+struct fex_gen_config<vkGetImageSubresourceLayout2KHR> {};
+template<>
+struct fex_gen_config<vkGetImageViewAddressNVX> {};
+template<>
+struct fex_gen_config<vkGetImageViewHandleNVX> {};
+template<>
+struct fex_gen_config<vkGetImageViewOpaqueCaptureDescriptorDataEXT> {};
+template<>
+struct fex_gen_param<vkGetImageViewOpaqueCaptureDescriptorDataEXT, 2, void*> : fexgen::assume_compatible_data_layout {};
+template<>
+struct fex_gen_config<vkGetMemoryFdKHR> {};
+template<>
+struct fex_gen_config<vkGetMemoryFdPropertiesKHR> {};
+template<>
+struct fex_gen_config<vkGetMemoryHostPointerPropertiesEXT> {};
+template<>
+struct fex_gen_param<vkGetMemoryHostPointerPropertiesEXT, 2, const void*> : fexgen::assume_compatible_data_layout {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceDescriptorSizeEXT> {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceExternalBufferProperties> {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceExternalFenceProperties> {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceExternalSemaphoreProperties> {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceFeatures2KHR> {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceFormatProperties2KHR> {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceImageFormatProperties2KHR> {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceMemoryProperties2> {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceMemoryProperties2KHR> {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceMultisamplePropertiesEXT> {};
+template<>
+struct fex_gen_config<vkGetPhysicalDevicePresentRectanglesKHR> {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceProperties2KHR> {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceSurfaceCapabilities2KHR> {};
+template<>
+struct fex_gen_config<vkGetPrivateData> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_config<vkGetQueryPoolResults> {};
+template<>
+struct fex_gen_param<vkGetQueryPoolResults, 5, void*> : fexgen::assume_compatible_data_layout {};
+template<>
+struct fex_gen_config<vkGetRenderingAreaGranularityKHR> {};
+template<>
+struct fex_gen_config<vkGetSamplerOpaqueCaptureDescriptorDataEXT> {};
+template<>
+struct fex_gen_param<vkGetSamplerOpaqueCaptureDescriptorDataEXT, 2, void*> : fexgen::assume_compatible_data_layout {};
+template<>
+struct fex_gen_config<vkGetSemaphoreCounterValue> {};
+template<>
+struct fex_gen_config<vkGetSemaphoreCounterValueKHR> {};
+template<>
+struct fex_gen_config<vkGetSemaphoreFdKHR> {};
+template<>
+struct fex_gen_config<vkGetShaderModuleCreateInfoIdentifierEXT> {};
+template<>
+struct fex_gen_config<vkGetShaderModuleIdentifierEXT> {};
+template<>
+struct fex_gen_config<vkGetSwapchainTimingPropertiesEXT> {};
+template<>
+struct fex_gen_config<vkImportFenceFdKHR> {};
+template<>
+struct fex_gen_config<vkImportSemaphoreFdKHR> {};
+template<>
+struct fex_gen_config<vkLatencySleepNV> {};
+template<>
+struct fex_gen_config<vkMergePipelineCaches> {};
+template<>
+struct fex_gen_config<vkQueueBeginDebugUtilsLabelEXT> {};
+template<>
+struct fex_gen_config<vkQueueEndDebugUtilsLabelEXT> {};
+template<>
+struct fex_gen_config<vkQueueInsertDebugUtilsLabelEXT> {};
+template<>
+struct fex_gen_config<vkQueueNotifyOutOfBandNV> {};
+template<>
+struct fex_gen_config<vkRegisterCustomBorderColorEXT> {};
+template<>
+struct fex_gen_config<vkReleaseSwapchainImagesEXT> {};
+template<>
+struct fex_gen_config<vkReleaseSwapchainImagesKHR> {};
+template<>
+struct fex_gen_config<vkResetEvent> {};
+template<>
+struct fex_gen_config<vkResetQueryPool> {};
+template<>
+struct fex_gen_config<vkSetDebugUtilsObjectNameEXT> {};
+template<>
+struct fex_gen_config<vkSetDeviceMemoryPriorityEXT> {};
+template<>
+struct fex_gen_config<vkSetEvent> {};
+template<>
+struct fex_gen_config<vkSetLatencyMarkerNV> {};
+template<>
+struct fex_gen_config<vkSetLatencySleepModeNV> {};
+template<>
+struct fex_gen_config<vkSetPrivateData> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_config<vkSetSwapchainPresentTimingQueueSizeEXT> {};
+template<>
+struct fex_gen_config<vkSignalSemaphore> {};
+template<>
+struct fex_gen_config<vkSignalSemaphoreKHR> {};
+template<>
+struct fex_gen_config<vkTrimCommandPool> {};
+template<>
+struct fex_gen_config<vkTrimCommandPoolKHR> {};
+template<>
+struct fex_gen_config<vkUnmapMemory2KHR> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_config<vkUnregisterCustomBorderColorEXT> {};
+template<>
+struct fex_gen_config<vkWaitForPresent2KHR> {};
+template<>
+struct fex_gen_config<vkWaitForPresentKHR> {};
+template<>
+struct fex_gen_config<vkWaitSemaphoresKHR> {};
+template<>
+struct fex_gen_config<vkCmdCopyBuffer2> {};
+template<>
+struct fex_gen_config<vkCmdCopyBuffer2KHR> {};
+template<>
+struct fex_gen_config<vkCmdCopyImage2> {};
+template<>
+struct fex_gen_config<vkCmdCopyImage2KHR> {};
+template<>
+struct fex_gen_config<vkCmdCopyBufferToImage2> {};
+template<>
+struct fex_gen_config<vkCmdCopyBufferToImage2KHR> {};
+template<>
+struct fex_gen_config<vkCmdCopyImageToBuffer2> {};
+template<>
+struct fex_gen_config<vkCmdCopyImageToBuffer2KHR> {};
+template<>
+struct fex_gen_config<vkCmdBlitImage2> {};
+template<>
+struct fex_gen_config<vkCmdBlitImage2KHR> {};
+template<>
+struct fex_gen_config<vkCmdResolveImage2> {};
+template<>
+struct fex_gen_config<vkCmdResolveImage2KHR> {};
+template<>
+struct fex_gen_config<vkGetDeviceBufferMemoryRequirements> {};
+template<>
+struct fex_gen_config<vkGetDeviceBufferMemoryRequirementsKHR> {};
+template<>
+struct fex_gen_config<vkGetDeviceImageMemoryRequirements> {};
+template<>
+struct fex_gen_config<vkGetDeviceImageMemoryRequirementsKHR> {};
+template<>
+struct fex_gen_config<vkGetDeviceImageSubresourceLayout> {};
+template<>
+struct fex_gen_config<vkGetDeviceImageSubresourceLayoutKHR> {};
+template<>
+struct fex_gen_config<vkCmdPushConstants2> {};
+template<>
+struct fex_gen_config<vkCmdPushConstants2KHR> {};
+template<>
+struct fex_gen_config<vkCmdPushDescriptorSet2> {};
+template<>
+struct fex_gen_config<vkCmdPushDescriptorSet2KHR> {};
+template<>
+struct fex_gen_config<vkCmdPushDescriptorSetWithTemplate2> {};
+template<>
+struct fex_gen_config<vkCmdPushDescriptorSetWithTemplate2KHR> {};
+template<>
+struct fex_gen_config<vkBindBufferMemory2> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkBindBufferMemory2, 2, const VkBindBufferMemoryInfo*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkBindBufferMemory2KHR> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkBindBufferMemory2KHR, 2, const VkBindBufferMemoryInfo*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkBindImageMemory2> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkBindImageMemory2, 2, const VkBindImageMemoryInfo*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkBindImageMemory2KHR> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkBindImageMemory2KHR, 2, const VkBindImageMemoryInfo*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkCmdExecuteCommands> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkCmdExecuteCommands, 2, const VkCommandBuffer*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkCmdPushDescriptorSet> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkCmdPushDescriptorSet, 5, const VkWriteDescriptorSet*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkCmdPushDescriptorSetKHR> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkCmdPushDescriptorSetKHR, 5, const VkWriteDescriptorSet*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkCmdWaitEvents> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkCmdWaitEvents, 6, const VkMemoryBarrier*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_param<vkCmdWaitEvents, 8, const VkBufferMemoryBarrier*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_param<vkCmdWaitEvents, 10, const VkImageMemoryBarrier*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkCmdWaitEvents2> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkCmdWaitEvents2, 3, const VkDependencyInfo*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkCmdWaitEvents2KHR> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkCmdWaitEvents2KHR, 3, const VkDependencyInfo*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkCreateComputePipelines> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkCreateComputePipelines, 3, const VkComputePipelineCreateInfo*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkFlushMappedMemoryRanges> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkFlushMappedMemoryRanges, 2, const VkMappedMemoryRange*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkInvalidateMappedMemoryRanges> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkInvalidateMappedMemoryRanges, 2, const VkMappedMemoryRange*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkGetCalibratedTimestampsEXT> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkGetCalibratedTimestampsEXT, 2, const VkCalibratedTimestampInfoKHR*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceQueueFamilyProperties2> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkGetPhysicalDeviceQueueFamilyProperties2, 2, VkQueueFamilyProperties2*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceQueueFamilyProperties2KHR> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkGetPhysicalDeviceQueueFamilyProperties2KHR, 2, VkQueueFamilyProperties2*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceSurfaceFormats2KHR> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkGetPhysicalDeviceSurfaceFormats2KHR, 3, VkSurfaceFormat2KHR*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceToolProperties> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkGetPhysicalDeviceToolProperties, 2, VkPhysicalDeviceToolProperties*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkGetPhysicalDeviceToolPropertiesEXT> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkGetPhysicalDeviceToolPropertiesEXT, 2, VkPhysicalDeviceToolProperties*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkGetDeviceQueue2> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkGetDeviceQueue2, 2, VkQueue*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkMapMemory2> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkMapMemory2, 2, void**> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkMapMemory2KHR> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkMapMemory2KHR, 2, void**> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkQueueSubmit2> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkQueueSubmit2, 2, const VkSubmitInfo2*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkQueueSubmit2KHR> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkQueueSubmit2KHR, 2, const VkSubmitInfo2*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkEnumeratePhysicalDeviceGroups> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkEnumeratePhysicalDeviceGroups, 2, VkPhysicalDeviceGroupProperties*> : fexgen::ptr_passthrough {};
+template<>
+struct fex_gen_config<vkEnumeratePhysicalDeviceGroupsKHR> : fexgen::custom_host_impl {};
+template<>
+struct fex_gen_param<vkEnumeratePhysicalDeviceGroupsKHR, 2, VkPhysicalDeviceGroupProperties*> : fexgen::ptr_passthrough {};
+#endif
 } // namespace internal
