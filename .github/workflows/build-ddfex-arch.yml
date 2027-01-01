@@ -52,6 +52,7 @@ jobs:
 
       - name: Build DD-FEX in Arch chroot (tools/fex/build-in-arch.sh)
         run: |
+          sudo chroot /tmp/archroot /bin/bash -c 'pacman -Syu --noconfirm --needed sudo'
           sudo chroot /tmp/archroot /usr/bin/env \
             FEX_VERSION=FEX-2612.1 FEX_THUNKS=1 \
             /bin/bash /work/tools/fex/build-in-arch.sh
