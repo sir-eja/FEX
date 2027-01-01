@@ -37,4 +37,4 @@ jobs:
           sudo mkdir -p /tmp/archroot/work/.pacman-cache
           sudo rm -f /tmp/archroot/etc/resolv.conf
           printf '%s\n' 'nameserver 1.1.1.1' 'nameserver 8.8.8.8' | sudo tee /tmp/archroot/etc/resolv.conf
-          sudo echo "SigLevel = Never" >> /tmp/archroot/etc/pacman.conf
+          sudo echo "SigLevel = Never" >> /etc/pacman.conf
