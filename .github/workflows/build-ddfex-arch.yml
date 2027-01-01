@@ -33,6 +33,8 @@ jobs:
           sudo mount -t proc proc /tmp/archroot/proc
           sudo mount --rbind /sys /tmp/archroot/sys
           sudo mount --rbind /dev /tmp/archroot/dev
+          sudo sed -i "/^SigLevel/d" /tmp/archroot/etc/pacman.conf
+          echo "SigLevel = Never" | sudo tee -a /tmp/archroot/etc/pacman.conf
           sudo mkdir -p /tmp/archroot/work/.pacman-cache
           sudo rm -f /tmp/archroot/etc/resolv.conf
           printf '%s\n' 'nameserver 1.1.1.1' 'nameserver 8.8.8.8' | sudo tee /tmp/archroot/etc/resolv.conf
