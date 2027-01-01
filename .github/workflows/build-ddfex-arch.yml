@@ -35,6 +35,7 @@ jobs:
           sudo mount --rbind /dev /tmp/archroot/dev
           sudo rm -f /tmp/archroot/etc/resolv.conf
           printf '%s\n' 'nameserver 1.1.1.1' 'nameserver 8.8.8.8' | sudo tee /tmp/archroot/etc/resolv.conf
+          sudo mkdir -p /tmp/archroot/var/cache/pacman/pkg
           sudo sed -i 's/^\[options\]/[options]\nDisableSandbox\nDisableSandboxFilesystem\nDisableSandboxSyscalls/' /tmp/archroot/etc/pacman.conf
           grep -n DisableSandbox /tmp/archroot/etc/pacman.conf | head -5; ls -la /tmp/archroot/etc/resolv.conf
 
