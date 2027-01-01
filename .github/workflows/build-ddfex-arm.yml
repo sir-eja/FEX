@@ -27,9 +27,10 @@ jobs:
 
       - name: Prepare x86 sysroot (ubuntu-base amd64 + i386/amd64 dev headers)
         run: |
-          mkdir -p "$PWD/x86root"
+          WS="$PWD"
+          mkdir -p "$WS/x86root"
           curl -sL -o /tmp/ubuntu-base.tar.gz "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.3-base-amd64.tar.gz"
-          tar -xzf /tmp/ubuntu-base.tar.gz -C "$PWD/x86root"
+          tar -xzf /tmp/ubuntu-base.tar.gz -C "$WS/x86root"
           sudo dpkg --add-architecture i386
           sudo rm -f /etc/apt/sources.list.d/ubuntu.sources
           printf 'deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports noble main universe restricted multiverse\ndeb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports noble-updates main universe restricted multiverse\ndeb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports noble-security main universe restricted multiverse\ndeb [arch=i386] http://archive.ubuntu.com/ubuntu noble main universe restricted multiverse\ndeb [arch=i386] http://archive.ubuntu.com/ubuntu noble-updates main universe restricted multiverse\ndeb [arch=i386] http://archive.ubuntu.com/ubuntu noble-security main universe restricted multiverse\ndeb [arch=amd64] http://archive.ubuntu.com/ubuntu noble main universe restricted multiverse\ndeb [arch=amd64] http://archive.ubuntu.com/ubuntu noble-updates main universe restricted multiverse\ndeb [arch=amd64] http://archive.ubuntu.com/ubuntu noble-security main universe restricted multiverse\n' | sudo tee /etc/apt/sources.list.d/multiarch.list
@@ -37,8 +38,9 @@ jobs:
           mkdir -p /tmp/debs && cd /tmp/debs
           apt-get download libc6-dev linux-libc-dev libx11-dev libxcb1-dev libxrandr-dev libxrender-dev libxext-dev libgl1-mesa-dev libegl1-mesa-dev libwayland-dev libdrm-dev libasound2-dev 2>&1 | tail -2
           apt-get download libc6-dev:i386 linux-libc-dev:i386 libx11-dev:i386 libxcb1-dev:i386 libxrandr-dev:i386 libxrender-dev:i386 libxext-dev:i386 libgl1-mesa-dev:i386 libegl1-mesa-dev:i386 libwayland-dev:i386 libdrm-dev:i386 libasound2-dev:i386 lib32gcc-13-dev lib32stdc++-13-dev 2>&1 | tail -2
-          for d in *.deb; do dpkg-deb -x "$d" "$PWD/x86root"; done
-          ls "$PWD/x86root/usr/include/X11/Xlib.h" "$PWD/x86root/usr/include/i386-linux-gnu" -d 2>&1 | head -5
+          for d in *.deb; do dpkg-deb -x "$d" "$WS/x86root"; done
+          ls "$WS/x86root/usr/include/X11/Xlib.h" "$WS/x86root/usr/include/i386-linux-gnu" -d 2>&1 | head -5
+          cd "$WS"
           # sysroot + no-stack-protector, mirroring DroidDeck build-in-arch.sh
           for t in Data/CMake/toolchain_x86_64.cmake Data/CMake/toolchain_x86_32.cmake; do
             printf '\nif (X86_DEV_ROOTFS AND NOT X86_DEV_ROOTFS STREQUAL "/")\n  set(CMAKE_SYSROOT "${X86_DEV_ROOTFS}")\nendif()\n' >> "$t"
