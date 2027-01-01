@@ -38,7 +38,7 @@ jobs:
           printf '%s\n' 'nameserver 1.1.1.1' 'nameserver 8.8.8.8' | sudo tee /tmp/archroot/etc/resolv.conf
           sudo mkdir -p /tmp/archroot/var/cache/pacman/pkg
           sudo sed -i 's|^\[options\]|[options]\nSigLevel = Never\nDisableSandbox\nDisableSandboxFilesystem\nDisableSandboxSyscalls\nCacheDir = /work/.pacman-cache|' /tmp/archroot/etc/pacman.conf
-          sudo sed -i 's|^SigLevel = .*|SigLevel = Never|' /tmp/archroot/etc/pacman.conf
+          sudo sed -i 's/^SigLevel.*/SigLevel = Never/' /tmp/archroot/etc/pacman.conf
           grep -n DisableSandbox /tmp/archroot/etc/pacman.conf | head -5; ls -la /tmp/archroot/etc/resolv.conf
           echo '=== PACMAN.CONF ==='; cat /tmp/archroot/etc/pacman.conf
           sudo chroot /tmp/archroot /bin/bash -c 'pacman-key --init && pacman-key --populate archlinux'
